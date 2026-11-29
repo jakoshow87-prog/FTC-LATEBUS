@@ -1,21 +1,13 @@
-package org.firstinspires.ftc.teamcode.TestOpModes;
 
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.config.Config;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+package org.firstinspires.ftc.teamcode.TestModes;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-
-/**
- *  first connect to control hub's wifi
- *  then go to 192.168.43.1:8080/dash  in web browser
- *  now you should be able to use dashboard
- */
-@Config
-@TeleOp(name = "NectarDashboardTest", group = "Test")
-public class NectarDashboardTest extends LinearOpMode {
+// testing PIDF control, values dont work need to fix
+@TeleOp(name = "Nectar PIDF Test", group = "Test")
+public class NectarPIDFTuner extends LinearOpMode {
 
     private static final String SHOOTER_NAME = "Nectar";
 
@@ -26,17 +18,23 @@ public class NectarDashboardTest extends LinearOpMode {
     // Encoder resolution at the motor shaft.
     private static final double MOTOR_TICKS_PER_REV = 28.0;
 
-    // Three motor revolutions produce four flywheel revolutions.
+    // 3 motor revolutions produce 4 flywheel revolutions.
     private static final double MOTOR_REVS_PER_FLYWHEEL_REV = 3.0 / 4.0;
 
     private static final double TICKS_PER_FLYWHEEL_REV =
             MOTOR_TICKS_PER_REV * MOTOR_REVS_PER_FLYWHEEL_REV;
 
-    // Edit these live from FTC Dashboard.
-    public static double PID_P = 0.0022;
-    public static double PID_I = 0.0;
-    public static double PID_D = 0.0002;
-    public static double PID_F = 42.56;
+    /*
+     * Start with the hub's existing PIDF coefficients.
+     * Tune using measured results before enabling custom coefficients.
+     */
+    private static final boolean USE_CUSTOM_PIDF = true;
+    // test P and F values first before applying D, but main focus on P.
+
+    private static final double PID_P = 0.0022; // ale values .009
+    private static final double PID_I = 0.0;
+    private static final double PID_D = 0.0002; // ale values .00001
+    private static final double PID_F = 42.56; // ale values .0002
 
     @Override
     public void runOpMode() {
@@ -47,19 +45,20 @@ public class NectarDashboardTest extends LinearOpMode {
         shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        // Show telemetry on both the Driver Station and Dashboard.
-        telemetry = new MultipleTelemetry(
-                telemetry,
-                FtcDashboard.getInstance().getTelemetry()
-        );
+        if (USE_CUSTOM_PIDF) {
+            shooter.setVelocityPIDFCoefficients(
+                    PID_P, PID_I, PID_D, PID_F
+            );
+        }
 
         double targetRpm = 0.0;
 
-        telemetry.addLine("Nectar Shooter PIDF Tuner");
+        telemetry.addLine("Shooter PIDF Test");
         telemetry.addLine("A: Start/stop shooter");
         telemetry.addLine("D-pad up/down: Adjust target RPM");
-        telemetry.addLine("B: Set target to 2200 RPM");
+        telemetry.addLine("B: Set target to 3000 RPM");
         telemetry.addLine("X: Stop shooter");
+        telemetry.addData("Custom PIDF enabled", USE_CUSTOM_PIDF);
         telemetry.update();
 
         waitForStart();
@@ -71,35 +70,15 @@ public class NectarDashboardTest extends LinearOpMode {
         boolean previousUp = false;
         boolean previousDown = false;
 
-        // Remember which PIDF values are currently applied.
-        double appliedP = Double.NaN;
-        double appliedI = Double.NaN;
-        double appliedD = Double.NaN;
-        double appliedF = Double.NaN;
-
         while (opModeIsActive()) {
-            // Apply Dashboard PIDF edits when a value changes.
-            if (Double.compare(PID_P, appliedP) != 0
-                    || Double.compare(PID_I, appliedI) != 0
-                    || Double.compare(PID_D, appliedD) != 0
-                    || Double.compare(PID_F, appliedF) != 0) {
-
-                shooter.setVelocityPIDFCoefficients(
-                        PID_P, PID_I, PID_D, PID_F
-                );
-
-                appliedP = PID_P;
-                appliedI = PID_I;
-                appliedD = PID_D;
-                appliedF = PID_F;
-            }
-
+            // Read button states.
             boolean a = gamepad1.a;
             boolean b = gamepad1.b;
             boolean x = gamepad1.x;
             boolean up = gamepad1.dpad_up;
             boolean down = gamepad1.dpad_down;
 
+            // Toggle shooter with A.
             if (a && !previousA) {
                 shooterEnabled = !shooterEnabled;
                 if (!shooterEnabled) {
@@ -108,20 +87,23 @@ public class NectarDashboardTest extends LinearOpMode {
                 }
             }
 
+            // Set target to 2200 RPM with B.
             if (b && !previousB) {
                 targetRpm = TARGET_RPM;
                 shooterEnabled = true;
             }
 
+            // Stop immediately with X.
             if (x && !previousX) {
                 targetRpm = 0.0;
                 shooterEnabled = false;
                 shooter.setVelocity(0.0);
             }
 
+            // Adjust target in 100 RPM steps.
             if (up && !previousUp) {
                 targetRpm = Math.min(5000.0, targetRpm + RPM_STEP);
-                shooterEnabled = targetRpm > 0.0;
+                shooterEnabled = true;
             }
 
             if (down && !previousDown) {
@@ -137,31 +119,38 @@ public class NectarDashboardTest extends LinearOpMode {
             previousUp = up;
             previousDown = down;
 
-            double targetTicksPerSecond =
-                    targetRpm * TICKS_PER_FLYWHEEL_REV / 60.0;
+            if (shooterEnabled && targetRpm > 0.0) {
+                double targetTicksPerSecond =
+                        targetRpm * TICKS_PER_FLYWHEEL_REV / 60.0;
 
-            shooter.setVelocity(
-                    shooterEnabled && targetRpm > 0.0
-                            ? targetTicksPerSecond
-                            : 0.0
-            );
+                shooter.setVelocity(targetTicksPerSecond);
+            } else {
+                shooter.setVelocity(0.0);
+            }
 
-            double measuredVelocity = shooter.getVelocity();
             double measuredRpm =
-                    measuredVelocity * 60.0 / TICKS_PER_FLYWHEEL_REV;
+                    shooter.getVelocity() * 60.0
+                            / TICKS_PER_FLYWHEEL_REV;
+
             double errorRpm = targetRpm - measuredRpm;
 
             telemetry.addData("Shooter enabled", shooterEnabled);
             telemetry.addData("Target RPM", "%.0f", targetRpm);
             telemetry.addData("Measured RPM", "%.0f", measuredRpm);
             telemetry.addData("RPM error", "%.0f", errorRpm);
-            telemetry.addData("At target speed",
+            telemetry.addData(
+                    "At target speed",
                     shooterEnabled
-                            && Math.abs(errorRpm) <= RPM_TOLERANCE);
-            telemetry.addData("Motor velocity (ticks/sec)", "%.1f",
-                    measuredVelocity);
-            telemetry.addData("PIDF", "P %.6f | I %.6f | D %.6f | F %.6f",
-                    PID_P, PID_I, PID_D, PID_F);
+                            && Math.abs(errorRpm) <= RPM_TOLERANCE
+            );
+            telemetry.addData(
+                    "Motor velocity (ticks/sec)",
+                    "%.1f", shooter.getVelocity()
+            );
+            telemetry.addLine(
+                    "A: Toggle | B: 3000 RPM | X: Stop"
+            );
+            telemetry.addLine("D-pad up/down: +/- 100 RPM");
             telemetry.update();
 
             idle();

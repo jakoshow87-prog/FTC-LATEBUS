@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.TestOpModes;
+package org.firstinspires.ftc.teamcode.TestModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -23,14 +23,14 @@ public class BasicMotorTest extends LinearOpMode {
         while (opModeIsActive()) {
             if (gamepad1.start) {
                 Motor.setPower(0.0);
-            } else if (gamepad1.a) {
-                Motor.setPower(0.1);
-            } else if (gamepad1.b) {
-                Motor.setPower(0.75);
-            } else if (gamepad1.x) {
+            } else if (gamepad1.dpad_up) {
+                Motor.setPower(1);
+            } else if (gamepad1.dpad_right) {
                 Motor.setPower(0.50);
-            } else if (gamepad1.y) {
-                Motor.setPower(0.25);
+            } else if (gamepad1.dpad_left) {
+                Motor.setPower(-1);
+            } else if (gamepad1.dpad_down) {
+                Motor.setPower(-.50);
             }
 
             telemetry.addData("Motor Power",Motor.getPower());
