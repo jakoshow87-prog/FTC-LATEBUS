@@ -24,8 +24,8 @@ public class CompTelop extends LinearOpMode {
     private static final String POLLEN_GATE_SERVO_NAME = "Gate";
 
     // Gate positions
-    private static final double POLLEN_GATE_CENTER = 0.77;
-    private static final double POLLEN_GATE_RIGHT = 0.825;
+    private static final double POLLEN_GATE_CENTER = 0.55;
+    private static final double POLLEN_GATE_RIGHT = 0.45;
 
     // Kicker positions
     private static final double KICKER_REST_POSITION = 0.70;
