@@ -23,7 +23,7 @@ public class EncoderIMUCorner extends LinearOpMode {
     private static final double STRAFE_MULTIPLIER = 1.0;
     private static final double DRIVE_POWER = 0.65;
 
-    private static final double TURN_KP = 0.012;
+    private static final double TURN_KP = 0;
     private static final double TURN_TOLERANCE_DEGREES = 2.0;
     private static final double MIN_TURN_POWER = 0.10;
     private static final double TURN_TIMEOUT_SECONDS = 5.0;
@@ -54,7 +54,7 @@ public class EncoderIMUCorner extends LinearOpMode {
         RevHubOrientationOnRobot hubOrientation =
                 new RevHubOrientationOnRobot(
                         RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                        RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
+                        RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
                 );
         imu.initialize(new IMU.Parameters(hubOrientation));
 
@@ -69,7 +69,6 @@ public class EncoderIMUCorner extends LinearOpMode {
 
             // forward inches, strafe inches, power
             moveRobot(24, 0, DRIVE_POWER); // Forward 24 inches
-            turnToHeading(90, 0.35);      // Turn left to 90 degrees
 
             // Add more commands here:
             // moveRobot(0, 12, 0.50);     // Strafe right 12 inches
@@ -136,10 +135,6 @@ public class EncoderIMUCorner extends LinearOpMode {
         }
 
         stopMotors();
-
-        for (DcMotor motor : motors) {
-            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        }
     }
 
     private void turnToHeading(double targetDegrees, double maxPower) {

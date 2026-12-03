@@ -25,7 +25,7 @@ public class CompTelop extends LinearOpMode {
 
     // Gate positions
     private static final double POLLEN_GATE_CENTER = 0.77;
-    private static final double POLLEN_GATE_RIGHT = 0.85;
+    private static final double POLLEN_GATE_RIGHT = 0.825;
 
     // Kicker positions
     private static final double KICKER_REST_POSITION = 0.70;
@@ -43,11 +43,11 @@ public class CompTelop extends LinearOpMode {
     public static double NECTAR_PID_I = 0.0;
     public static double NECTAR_PID_D = 0.0002;
     public static double NECTAR_PID_F = 42.56;
-
+ ;
     public static double POLLEN_PID_P = 0.0016;
     public static double POLLEN_PID_I = 0.0;
     public static double POLLEN_PID_D = 0.2;
-    public static double POLLEN_PID_F = 14;
+    public static double POLLEN_PID_F = 14.7;
 
     @Override
     public void runOpMode() {
