@@ -43,7 +43,7 @@ public class CompTelop extends LinearOpMode {
     public static double NECTAR_PID_I = 0.0;
     public static double NECTAR_PID_D = 0.0002;
     public static double NECTAR_PID_F = 42.56;
- ;
+
     public static double POLLEN_PID_P = 0.0016;
     public static double POLLEN_PID_I = 0.0;
     public static double POLLEN_PID_D = 0.2;
