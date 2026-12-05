@@ -5,23 +5,23 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-
-@TeleOp(name = "Pollen Encoder Test", group = "TEST")
-public class PollenEncoderTest extends LinearOpMode {
+// could be used with any encoder motor just replace the hardware name
+@TeleOp(name = "MotorEncoderTest", group = "TEST")
+public class MotorEncoderTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
 
-        DcMotorEx pollen = hardwareMap.get(
+        DcMotorEx motor = hardwareMap.get(
                 DcMotorEx.class, "Pollen"
         );
 
-        pollen.setPower(0);
-        pollen.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        pollen.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor.setPower(0);
+        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         telemetry.addLine("Ready");
-        telemetry.addLine("Encoder will update when shaft rotates.");
+        telemetry.addLine("Encoder updates when shaft rotates.");
         telemetry.update();
 
         waitForStart();
@@ -30,12 +30,12 @@ public class PollenEncoderTest extends LinearOpMode {
 
             telemetry.addData(
                     "Position",
-                    pollen.getCurrentPosition()
+                    motor.getCurrentPosition()
             );
 
             telemetry.addData(
                     "Velocity",
-                    pollen.getVelocity()
+                    motor.getVelocity()
             );
 
             telemetry.update();

@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 @Autonomous(name = "WallParkNShoot", group = "Auto")
 public class WallParkNShoot extends LinearOpMode {
-
+// not in use anymore but kept for reference
     private static final String POLLEN_SHOOTER_NAME = "Pollen";
     private static final String POLLEN_GATE_SERVO_NAME = "Gate";
 
@@ -17,7 +17,7 @@ public class WallParkNShoot extends LinearOpMode {
 
     private static final double POLLEN_TARGET_RPM = 2500.0;
     private static final double POLLEN_TICKS_PER_REV = 28.0;
-
+    // pid not as reliable either sighghhs
     public static double POLLEN_PID_P = 0.0016;
     public static double POLLEN_PID_I = 0.0;
     public static double POLLEN_PID_D = 0.2;
@@ -101,7 +101,6 @@ public class WallParkNShoot extends LinearOpMode {
                 sleep(500);
 
                 if (opModeIsActive()) {
-                    // Rotate
                     // Rotate to the left for 1 second
                     frontLeft.setPower(-0.65);
                     frontRight.setPower(0.65);

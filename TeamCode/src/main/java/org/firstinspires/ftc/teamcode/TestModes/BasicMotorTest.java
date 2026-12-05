@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 // Motor test
-@TeleOp(name = "BasicMotorTest", group = "Test")
+@TeleOp(name = "BasicMotorTest", group = "TEST")
 public class BasicMotorTest extends LinearOpMode {
 
     private DcMotor Motor;

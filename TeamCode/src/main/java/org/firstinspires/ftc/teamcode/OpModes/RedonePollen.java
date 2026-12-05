@@ -60,9 +60,9 @@ public class RedonePollen extends LinearOpMode {
     // These gains use RPM-based units.
     // They are NOT interchangeable with REV Hub PIDF gains.
 
-    public static double POLLEN_PID_P = 0.00033;
+    public static double POLLEN_PID_P = 0.00045;
     public static double POLLEN_PID_I = 0.0;
-    public static double POLLEN_PID_D = 0.0;
+    public static double POLLEN_PID_D = 0.000015;
 
     // Feedforward power per RPM.
     // Initial estimate based on previous telemetry:

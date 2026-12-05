@@ -4,10 +4,11 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+// basically just another motor test but with left and right trigger
 
 @TeleOp(name = "IntakeTest", group = "Test")
 public class IntakeTest extends LinearOpMode {
-    // only for testing the intake by itself
+    // change the "INTAKE_MOTOR_NAME" to match your hardware map name
     private static final String INTAKE_MOTOR_NAME = "Intake";
 
     @Override
@@ -15,7 +16,7 @@ public class IntakeTest extends LinearOpMode {
         Intake intake = new Intake(hardwareMap, INTAKE_MOTOR_NAME);
 
         telemetry.addLine("Hold right trigger for forward; hold left trigger for reverse.");
-        telemetry.addData("Intake speed", intake.getSpeed());
+        telemetry.addData("Motor speed", intake.getSpeed());
         telemetry.update();
 
         waitForStart();
