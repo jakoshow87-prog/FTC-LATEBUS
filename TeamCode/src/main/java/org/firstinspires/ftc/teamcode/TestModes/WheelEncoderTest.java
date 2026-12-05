@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 // could be used with any encoder motor just replace the hardware name
-@TeleOp(name = "MotorEncoderTest", group = "TEST")
-public class MotorEncoderTest extends LinearOpMode {
+@TeleOp(name = "WheelEncoderTest", group = "TEST")
+public class WheelEncoderTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {

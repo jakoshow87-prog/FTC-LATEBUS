@@ -14,8 +14,8 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 
 @Config
-@TeleOp(name = "CompTelop", group = "MAINOPMODES")
-public class CompTelop extends LinearOpMode {
+@TeleOp(name = " old CompTelop", group = "MAINOPMODES")
+public class OLDCompTelop extends LinearOpMode {
     // below are all constants will put in one single file
     private static final String INTAKE_MOTOR_NAME = "Intake";
     private static final String SHOOTER_NAME = "Nectar";

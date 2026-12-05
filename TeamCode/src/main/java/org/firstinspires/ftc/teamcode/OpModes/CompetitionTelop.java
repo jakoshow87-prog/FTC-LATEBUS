@@ -17,9 +17,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 
 @Config
-@TeleOp(name = "RedonePollen", group = "MAINOPMODES")
+@TeleOp(name = "CompetitionTelop", group = "MAINOPMODES")
 
-public class RedonePollen extends LinearOpMode {
+public class CompetitionTelop extends LinearOpMode {
 
     // HARDWARE NAMES
     private static final String INTAKE_MOTOR_NAME = "Intake";
