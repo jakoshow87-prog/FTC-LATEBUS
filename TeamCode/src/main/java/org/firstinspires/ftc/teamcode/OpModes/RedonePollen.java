@@ -60,7 +60,7 @@ public class RedonePollen extends LinearOpMode {
     // These gains use RPM-based units.
     // They are NOT interchangeable with REV Hub PIDF gains.
 
-    public static double POLLEN_PID_P = 0.00025;
+    public static double POLLEN_PID_P = 0.00033;
     public static double POLLEN_PID_I = 0.0;
     public static double POLLEN_PID_D = 0.0;
 
@@ -77,7 +77,7 @@ public class RedonePollen extends LinearOpMode {
     public static double POLLEN_MAX_POWER = 0.85;
 
     // Stop Pollen if the measured battery voltage
-    // drops below this diagnostic safety threshold.
+    // drops below this diagnostic safety threshold.s;
     public static double POLLEN_MIN_VOLTAGE = 11.0;
 
     // ==========================================
