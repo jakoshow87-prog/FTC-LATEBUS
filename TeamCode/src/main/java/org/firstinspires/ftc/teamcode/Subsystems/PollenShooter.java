@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 @Config
 public class PollenShooter {
 
-    // Editable in FTC Dashboard
     public static double TARGET_RPM = 2600.0;
 
     public static double PID_P = 0.00045;
@@ -40,8 +39,6 @@ public class PollenShooter {
 
         motor.setDirection(DcMotor.Direction.REVERSE);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-
-        // Custom controller sets motor power directly.
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setPower(0.0);
     }
