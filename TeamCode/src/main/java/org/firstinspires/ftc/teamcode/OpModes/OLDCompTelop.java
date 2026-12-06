@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 @Config
 @TeleOp(name = " old CompTelop", group = "MAINOPMODES")
 public class OLDCompTelop extends LinearOpMode {
-    // below are all constants will put in one single file
+    // theses pid values are wrong unfortunately
     private static final String INTAKE_MOTOR_NAME = "Intake";
     private static final String SHOOTER_NAME = "Nectar";
     private static final String POLLEN_SHOOTER_NAME = "Pollen";
@@ -51,7 +51,7 @@ public class OLDCompTelop extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        // initalization
+        // initialization
         DcMotor frontLeftMotor =
                 hardwareMap.get(DcMotor.class, "frontLeft");
         DcMotor frontRightMotor =
