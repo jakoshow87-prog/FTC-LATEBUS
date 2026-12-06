@@ -84,8 +84,6 @@ public class CompetitionTelop extends LinearOpMode {
         telemetry.addLine("LB: Toggle kicker");
         telemetry.addLine("RB: Toggle Pollen gate");
         telemetry.addLine("START: Stop shooters and kicker");
-        telemetry.addLine("Nectar: CUSTOM RPM PID + FF");
-        telemetry.addLine("Pollen: CUSTOM PID + FF");
         telemetry.update();
 
         waitForStart();

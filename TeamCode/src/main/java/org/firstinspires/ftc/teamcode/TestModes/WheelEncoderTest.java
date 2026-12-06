@@ -12,9 +12,7 @@ public class WheelEncoderTest extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        DcMotorEx motor = hardwareMap.get(
-                DcMotorEx.class, "Pollen"
-        );
+        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, "Pollen");
 
         motor.setPower(0);
         motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);

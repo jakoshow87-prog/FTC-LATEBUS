@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
-
+// not in use anymore
 @Config
 @TeleOp(name = " old CompTelop", group = "MAINOPMODES")
 public class OLDCompTelop extends LinearOpMode {
