@@ -30,10 +30,10 @@ public class CompetitionTelop extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        // Subsystems
 
         Drivetrain drivetrain = new Drivetrain(hardwareMap);
 
-        // Subsystems
         Intake intake = new Intake(hardwareMap, INTAKE_MOTOR_NAME);
 
         NectarShooter nectarShooter =
