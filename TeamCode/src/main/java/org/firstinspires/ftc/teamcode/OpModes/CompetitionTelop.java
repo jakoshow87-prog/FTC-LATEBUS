@@ -1,15 +1,14 @@
-
 package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.NectarShooter;
 import org.firstinspires.ftc.teamcode.Subsystems.PollenShooter;
@@ -32,23 +31,7 @@ public class CompetitionTelop extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        // Drivetrain
-        DcMotor frontLeftMotor =
-                hardwareMap.get(DcMotor.class, "frontLeft");
-        DcMotor frontRightMotor =
-                hardwareMap.get(DcMotor.class, "frontRight");
-        DcMotor backLeftMotor =
-                hardwareMap.get(DcMotor.class, "backLeft");
-        DcMotor backRightMotor =
-                hardwareMap.get(DcMotor.class, "backRight");
-
-        frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
-        backRightMotor.setDirection(DcMotor.Direction.REVERSE);
-
-        frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        backLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        backRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        Drivetrain drivetrain = new Drivetrain(hardwareMap);
 
         // Subsystems
         Intake intake = new Intake(hardwareMap, INTAKE_MOTOR_NAME);
@@ -110,33 +93,11 @@ public class CompetitionTelop extends LinearOpMode {
 
             // ================= DRIVETRAIN =================
 
-            double y = -gamepad1.left_stick_y;
-            double x = gamepad1.left_stick_x;
-            double rx = gamepad1.right_stick_x;
-
-            double frontLeftPower = y + x + rx;
-            double frontRightPower = y - x - rx;
-            double backLeftPower = y - x + rx;
-            double backRightPower = y + x - rx;
-
-            double max = Math.max(
-                    1.0,
-                    Math.max(
-                            Math.max(
-                                    Math.abs(frontLeftPower),
-                                    Math.abs(backLeftPower)
-                            ),
-                            Math.max(
-                                    Math.abs(frontRightPower),
-                                    Math.abs(backRightPower)
-                            )
-                    )
+            drivetrain.drive(
+                    -gamepad1.left_stick_y,
+                    gamepad1.left_stick_x,
+                    gamepad1.right_stick_x
             );
-
-            frontLeftMotor.setPower(frontLeftPower / max);
-            frontRightMotor.setPower(frontRightPower / max);
-            backLeftMotor.setPower(backLeftPower / max);
-            backRightMotor.setPower(backRightPower / max);
 
             // ================= INTAKE =================
 
@@ -284,54 +245,19 @@ public class CompetitionTelop extends LinearOpMode {
                     nectarCommandedPower
             );
 
-            telemetry.addData(
-                    "Nectar P",
-                    "%.7f",
-                    NectarShooter.PID_P
-            );
+            telemetry.addData("Nectar P", "%.7f", NectarShooter.PID_P);
+            telemetry.addData("Nectar I", "%.7f", NectarShooter.PID_I);
+            telemetry.addData("Nectar D", "%.7f", NectarShooter.PID_D);
+            telemetry.addData("Nectar FF Kv", "%.7f", NectarShooter.FF_KV);
 
-            telemetry.addData(
-                    "Nectar I",
-                    "%.7f",
-                    NectarShooter.PID_I
-            );
-
-            telemetry.addData(
-                    "Nectar D",
-                    "%.7f",
-                    NectarShooter.PID_D
-            );
-
-            telemetry.addData(
-                    "Nectar FF Kv",
-                    "%.7f",
-                    NectarShooter.FF_KV
-            );
-
-            telemetry.addData(
-                    "P Output",
-                    "%.4f",
-                    nectarShooter.getPOutput()
-            );
-
-            telemetry.addData(
-                    "I Output",
-                    "%.4f",
-                    nectarShooter.getIOutput()
-            );
-
-            telemetry.addData(
-                    "D Output",
-                    "%.4f",
-                    nectarShooter.getDOutput()
-            );
-
+            telemetry.addData("P Output", "%.4f", nectarShooter.getPOutput());
+            telemetry.addData("I Output", "%.4f", nectarShooter.getIOutput());
+            telemetry.addData("D Output", "%.4f", nectarShooter.getDOutput());
             telemetry.addData(
                     "Feedforward Output",
                     "%.4f",
                     nectarShooter.getFeedforwardOutput()
             );
-
             telemetry.addData(
                     "Voltage Compensation",
                     "%.4f",
@@ -385,60 +311,24 @@ public class CompetitionTelop extends LinearOpMode {
                     pollenCommandedPower
             );
 
-            telemetry.addData(
-                    "Pollen P",
-                    "%.7f",
-                    PollenShooter.PID_P
-            );
+            telemetry.addData("Pollen P", "%.7f", PollenShooter.PID_P);
+            telemetry.addData("Pollen I", "%.7f", PollenShooter.PID_I);
+            telemetry.addData("Pollen D", "%.7f", PollenShooter.PID_D);
+            telemetry.addData("Pollen FF Kv", "%.7f", PollenShooter.FF_KV);
 
-            telemetry.addData(
-                    "Pollen I",
-                    "%.7f",
-                    PollenShooter.PID_I
-            );
-
-            telemetry.addData(
-                    "Pollen D",
-                    "%.7f",
-                    PollenShooter.PID_D
-            );
-
-            telemetry.addData(
-                    "Pollen FF Kv",
-                    "%.7f",
-                    PollenShooter.FF_KV
-            );
-
-            telemetry.addData(
-                    "P Output",
-                    "%.4f",
-                    pollenShooter.getPOutput()
-            );
-
-            telemetry.addData(
-                    "I Output",
-                    "%.4f",
-                    pollenShooter.getIOutput()
-            );
-
-            telemetry.addData(
-                    "D Output",
-                    "%.4f",
-                    pollenShooter.getDOutput()
-            );
-
+            telemetry.addData("P Output", "%.4f", pollenShooter.getPOutput());
+            telemetry.addData("I Output", "%.4f", pollenShooter.getIOutput());
+            telemetry.addData("D Output", "%.4f", pollenShooter.getDOutput());
             telemetry.addData(
                     "Feedforward Output",
                     "%.4f",
                     pollenShooter.getFeedforwardOutput()
             );
-
             telemetry.addData(
                     "Voltage Compensation",
                     "%.4f",
                     pollenShooter.getVoltageScale()
             );
-
             telemetry.addData(
                     "Voltage Status",
                     pollenVoltageSafe ? "OK" : "LOW - STOPPED"
@@ -483,11 +373,7 @@ public class CompetitionTelop extends LinearOpMode {
                               : "Stopped"
             );
 
-            telemetry.addData(
-                    "Battery Voltage",
-                    "%.2f V",
-                    batteryVoltage
-            );
+            telemetry.addData("Battery Voltage", "%.2f V", batteryVoltage);
 
             telemetry.update();
             idle();
@@ -498,13 +384,9 @@ public class CompetitionTelop extends LinearOpMode {
         intake.stop();
         nectarShooter.stop();
         pollenShooter.stop();
+        drivetrain.stop();
 
         kickerServo.setPosition(KICKER_REST_POSITION);
         pollenGate.setPosition(POLLEN_GATE_CENTER);
-
-        frontLeftMotor.setPower(0.0);
-        frontRightMotor.setPower(0.0);
-        backLeftMotor.setPower(0.0);
-        backRightMotor.setPower(0.0);
     }
 }
