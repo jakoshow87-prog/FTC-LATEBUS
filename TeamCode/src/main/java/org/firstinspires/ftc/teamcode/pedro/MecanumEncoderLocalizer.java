@@ -17,9 +17,9 @@ public class MecanumEncoderLocalizer implements Localizer {
 
     // 1. CALIBRATION CONSTANTS (Adjust these using the AutoTune Localization / Odometry Test)
     // Example: 96mm (3.7795 in) wheel / 537.7 ticks per rev = 0.02208 in/tick
-    public static double FORWARD_INCHES_PER_TICK = 0.02208;
+    public static double FORWARD_INCHES_PER_TICK = 0.10472;
     // Multiplier to compensate for mecanum roller slip during strafing
-    public static double STRAFE_MULTIPLIER = 0.85;
+    public static double STRAFE_MULTIPLIER = 1.02;
 
     // 2. CONTROL HUB ORIENTATION (Update to match how your Control Hub is mounted)
     public static RevHubOrientationOnRobot.LogoFacingDirection LOGO_DIR =

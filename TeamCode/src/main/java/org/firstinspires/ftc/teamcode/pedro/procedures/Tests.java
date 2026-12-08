@@ -319,7 +319,7 @@ class TestsOdometry extends TuningOpMode<Boolean> {
     }
 
     private Test test = Test.FORWARD;
-    public static double POWER = 0.5;
+    public static double POWER = 0.8;
 
     double totalHeading;
     double prevHeading;
