@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Autonomous;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -17,30 +18,24 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
-public class AutoPath extends LinearOpMode {
+
+@Autonomous(name = "Basic Park", group = "Autonomous")
+public class BasicPark extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(130.5819, 61.6466, 180);
-    private final Pose path1 = poseFactory.of(111.8897, 61.9822, 180);
-    private final Pose point2Start = poseFactory.of(111.8897, 61.9822, 90);
-    private final Pose point2 = poseFactory.of(112.4336, 126.5462, 90);
-    private final Pose point3Start = poseFactory.of(112.4336, 126.5462, 180);
-    private final Pose point3 = poseFactory.of(81.4046, 127.8547, -90);
-    private final Pose point4 = poseFactory.of(81.5915, 32.1506, -89.8881);
-    private final Pose point5 = poseFactory.of(131.4997, 32.1506, 0);
+    private final Pose start = poseFactory.of(81.8982, 8.8354, 90);
+    private final Pose point1 = poseFactory.of(82.2153, 35.8236, 90);
+    private final Pose point2Start = poseFactory.of(82.2153, 35.8236, 0);
+    private final Pose point2 = poseFactory.of(131.8926, 35.61, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                follow(follower, path2()),
-                follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5())
+                follow(follower, path2())
         );
     }
 
@@ -72,24 +67,10 @@ public class AutoPath extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.line(start, point1).linear(start, point1);
     }
 
     public Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
-
-    public Path path3() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
-    }
-
-    public Path path4() {
-        return Paths.line(point3, point4).tangent();
-    }
-
-    public Path path5() {
-        return Paths.line(point4, point5).tangent();
-    }
 }
-
-

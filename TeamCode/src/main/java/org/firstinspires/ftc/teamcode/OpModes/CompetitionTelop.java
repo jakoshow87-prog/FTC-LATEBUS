@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.NectarShooter;
 import org.firstinspires.ftc.teamcode.Subsystems.PollenShooter;
 
-@TeleOp(name = "CompetitionTelop", group = "MAINOPMODES")
+@TeleOp(name = "CompetitionTelop", group = "MAIN-OPMODES")
 public class CompetitionTelop extends LinearOpMode {
 
     private static final String INTAKE_MOTOR_NAME = "Intake";

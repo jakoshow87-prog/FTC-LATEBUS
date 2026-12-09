@@ -15,22 +15,22 @@ public class TDTelop extends LinearOpMode {
     private static final String FLYWHEEL_NAME = "shooter";
 
     private static final double INTAKE_POWER = 0.90;
-    private static final double FLYWHEEL_TARGET_RPM = 2200.0;
+    private static final double FLYWHEEL_TARGET_RPM = 2200.0000;
 
     // HD Hex encoder and gearing: 4:1 reduction, 2 1/3:1 speed-up.
-    private static final double MOTOR_TICKS_PER_REV = 28.0;
-    private static final double MOTOR_TO_FLYWHEEL_RATIO = 4.0 / (7.0 / 3.0);
+    private static final double MOTOR_TICKS_PER_REV = 28.0000;
+    private static final double MOTOR_TO_FLYWHEEL_RATIO = 3.6100 / (7.0000 / 3.0000);
     private static final double TICKS_PER_FLYWHEEL_REV =
             MOTOR_TICKS_PER_REV * MOTOR_TO_FLYWHEEL_RATIO;
 
     // Custom PID gains; output is motor power and error is in RPM.
     // These are starting values and need tuning
-    private static final double PID_P = 0.00020;
-    private static final double PID_I = 0.0;
-    private static final double PID_D = 0.0;
+    private static final double PID_P = 0.00065000;
+    private static final double PID_I = 0.000000;
+    private static final double PID_D = 0.00000;
     // Approximate feed-forward based on the HD Hex free speed and gear ratio.
-    private static final double FLYWHEEL_KF = 1.0 / (6000.0 / MOTOR_TO_FLYWHEEL_RATIO);
-    private static final double MAX_INTEGRAL = 30000.0;
+    private static final double FLYWHEEL_KF = 0.0002800;
+    private static final double MAX_INTEGRAL = 30000.000;
 
     @Override
     public void runOpMode() {
@@ -107,9 +107,9 @@ public class TDTelop extends LinearOpMode {
             previousA = a;
             previousStart = start;
 
-            double targetRpm = flywheelEnabled ? FLYWHEEL_TARGET_RPM : 0.0;
+            double targetRpm = flywheelEnabled ? FLYWHEEL_TARGET_RPM : 0.000;
             double measuredRpm = Math.abs(flywheel.getVelocity())
-                    * 60.0 / TICKS_PER_FLYWHEEL_REV;
+                    * 60.000 / TICKS_PER_FLYWHEEL_REV;
 
             long nowNanos = System.nanoTime();
             double dt = (nowNanos - previousTimeNanos) / 1_000_000_000.0;

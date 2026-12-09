@@ -4,8 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Drivetrain {
-
-    // Set between 0.0 and 1.0. For example, 0.5 limits drive power to 50%.
+// hopefully helps with voltage drops
     public static final double MAX_SPEED = .90;
 
     private final DcMotor frontLeftMotor;
