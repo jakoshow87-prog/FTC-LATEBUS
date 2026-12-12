@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Subsystems.PollenShooter;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
-@Autonomous(name = "PrAuto", group = "Auto")
+@Autonomous(name = "Blue Tip Auto", group = "Auto")
 public class PrAuto extends LinearOpMode {
 
     private static final double COUNTS_PER_MOTOR_REV = 288.0;
@@ -23,6 +23,8 @@ public class PrAuto extends LinearOpMode {
                     / (Math.PI * WHEEL_DIAMETER_INCHES);
 
     private static final double DRIVE_POWER = 0.85;
+    private static final double DISTANCE_TOLERANCE_INCHES = 1.0;
+
     private static final double MAX_TURN_POWER = 0.35;
     private static final double MIN_TURN_POWER = 0.08;
     private static final double TURN_KP = 0.012;
@@ -159,7 +161,7 @@ public class PrAuto extends LinearOpMode {
         double timeoutSeconds = Math.max(5.0, Math.abs(inches) / 8.0 + 3.0);
 
         while (opModeIsActive()
-                && anyDriveMotorBusy()
+                && anyDriveMotorOutsideDistanceTolerance()
                 && timer.seconds() < timeoutSeconds) {
 
             double currentHeading = getHeading(imu);
@@ -181,6 +183,8 @@ public class PrAuto extends LinearOpMode {
             backRight.setPower(rightPower);
 
             telemetry.addData("Drive target", "%.1f inches", inches);
+            telemetry.addData("Distance tolerance", "%.1f inches",
+                    DISTANCE_TOLERANCE_INCHES);
             telemetry.addData("Hold heading", "%.1f", targetHeading);
             telemetry.addData("Current heading", "%.1f", currentHeading);
             telemetry.addData("Heading error", "%.1f", headingError);
@@ -239,6 +243,27 @@ public class PrAuto extends LinearOpMode {
         }
     }
 
+    private boolean anyDriveMotorOutsideDistanceTolerance() {
+        int toleranceCounts =
+                (int) Math.ceil(
+                        DISTANCE_TOLERANCE_INCHES * COUNTS_PER_INCH
+                );
+
+        for (DcMotor motor : driveMotors) {
+            int remainingCounts =
+                    Math.abs(
+                            motor.getTargetPosition()
+                                    - motor.getCurrentPosition()
+                    );
+
+            if (remainingCounts > toleranceCounts) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private double getHeading(IMU imu) {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
     }
@@ -258,15 +283,6 @@ public class PrAuto extends LinearOpMode {
 
     private double clipPower(double power) {
         return Math.max(0.0, Math.min(1.0, power));
-    }
-
-    private boolean anyDriveMotorBusy() {
-        for (DcMotor motor : driveMotors) {
-            if (motor.isBusy()) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private void stopDrive() {
