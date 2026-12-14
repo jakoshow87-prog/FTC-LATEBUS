@@ -22,7 +22,7 @@ public class CompetitionTelop extends LinearOpMode {
     private static final String KICKER_SERVO_NAME = "kicker";
     private static final String POLLEN_GATE_SERVO_NAME = "Gate";
 
-    private static final double POLLEN_GATE_CENTER = 0.55;
+    private static final double POLLEN_GATE_CENTER = 0.58;
     private static final double POLLEN_GATE_RIGHT = 0.45;
 
     private static final double KICKER_REST_POSITION = 0.70;

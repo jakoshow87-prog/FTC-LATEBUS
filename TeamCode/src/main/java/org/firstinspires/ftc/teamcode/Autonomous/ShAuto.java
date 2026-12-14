@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Subsystems.PollenShooter;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
-@Autonomous(name = "Second Blue Tip", group = "Auto")
+@Autonomous(name = "Second Tip", group = "Auto")
 public class ShAuto extends LinearOpMode {
 
     private static final double COUNTS_PER_MOTOR_REV = 288.0;

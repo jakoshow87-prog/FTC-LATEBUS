@@ -9,14 +9,17 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Subsystems.PollenShooter;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.Subsystems.PollenShooter;
 
 @Autonomous(name = "Alt Blue Tip", group = "Auto")
 public class AhAuto extends LinearOpMode {
 
     private static final double COUNTS_PER_MOTOR_REV = 288.0;
+
+    // For a 2:1 speed increase: wheel turns twice per motor revolution.
     private static final double DRIVE_GEAR_REDUCTION = 0.5;
+
     private static final double WHEEL_DIAMETER_INCHES = 4.0;
     private static final double COUNTS_PER_INCH =
             COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION
@@ -87,39 +90,39 @@ public class AhAuto extends LinearOpMode {
         }
 
         sleep(500);
-
         runPollenShot(pollenShooter, pollenGate, battery);
 
         if (opModeIsActive()) {
             sleep(3000);
         }
 
-        if (opModeIsActive()) {
-            driveForwardInches(24, DRIVE_POWER, imu);
+        boolean pathComplete = opModeIsActive();
+
+        if (pathComplete) {
+            pathComplete = driveForwardInches(24, DRIVE_POWER, imu);
+        }
+        if (pathComplete) {
+            pathComplete = turnLeftDegrees(90.0, imu);
+        }
+        if (pathComplete) {
+            pathComplete = driveForwardInches(24, DRIVE_POWER, imu);
+        }
+        if (pathComplete) {
+            pathComplete = turnLeftDegrees(-102, imu);
+        }
+        if (pathComplete) {
+            pathComplete = driveForwardInches(86, DRIVE_POWER, imu);
+        }
+        if (pathComplete) {
+            pathComplete = turnLeftDegrees(90, imu);
+        }
+        if (pathComplete) {
+            pathComplete = driveForwardInches(32, DRIVE_POWER, imu);
         }
 
-        if (opModeIsActive()) {
-            turnLeftDegrees(-90.0, imu);
-        }
-
-        if (opModeIsActive()) {
-            driveForwardInches(24, DRIVE_POWER, imu);
-
-            if (opModeIsActive()) {
-                turnLeftDegrees( 90.0, imu);
-
-                if (opModeIsActive()) {
-                    driveForwardInches(54, DRIVE_POWER, imu);
-
-                    if (opModeIsActive()) {
-                        turnLeftDegrees(-90.0, imu);
-
-                        if (opModeIsActive()) {
-                            driveForwardInches(24, DRIVE_POWER, imu);
-                        }
-                    }
-                }
-            }
+        if (!pathComplete && opModeIsActive()) {
+            telemetry.addLine("Path stopped: a move did not reach its target");
+            telemetry.update();
         }
 
         stopDrive();
@@ -161,7 +164,7 @@ public class AhAuto extends LinearOpMode {
         gate.setPosition(0.55);
     }
 
-    private void driveForwardInches(
+    private boolean driveForwardInches(
             double inches,
             double power,
             IMU imu) {
@@ -201,11 +204,6 @@ public class AhAuto extends LinearOpMode {
             backRight.setPower(rightPower);
 
             telemetry.addData("Drive target", "%.1f inches", inches);
-            telemetry.addData(
-                    "Distance tolerance",
-                    "%.1f inches",
-                    DISTANCE_TOLERANCE_INCHES
-            );
             telemetry.addData("Hold heading", "%.1f", targetHeading);
             telemetry.addData("Current heading", "%.1f", currentHeading);
             telemetry.addData("Heading error", "%.1f", headingError);
@@ -215,14 +213,17 @@ public class AhAuto extends LinearOpMode {
             idle();
         }
 
-        stopDrive();
+        boolean reachedTarget =
+                opModeIsActive()
+                        && !anyDriveMotorOutsideDistanceTolerance();
 
-        for (DcMotor motor : driveMotors) {
-            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        }
+        stopDrive();
+        setDriveMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        return reachedTarget;
     }
 
-    private void turnLeftDegrees(double degrees, IMU imu) {
+    private boolean turnLeftDegrees(double degrees, IMU imu) {
         imu.resetYaw();
         double targetHeading = degrees;
         ElapsedTime timer = new ElapsedTime();
@@ -257,11 +258,16 @@ public class AhAuto extends LinearOpMode {
             idle();
         }
 
-        stopDrive();
+        double finalError =
+                getHeadingError(targetHeading, getHeading(imu));
+        boolean reachedTarget =
+                opModeIsActive()
+                        && Math.abs(finalError) <= TURN_TOLERANCE_DEGREES;
 
-        for (DcMotor motor : driveMotors) {
-            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        }
+        stopDrive();
+        setDriveMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        return reachedTarget;
     }
 
     private boolean anyDriveMotorOutsideDistanceTolerance() {
@@ -283,6 +289,12 @@ public class AhAuto extends LinearOpMode {
         }
 
         return false;
+    }
+
+    private void setDriveMode(DcMotor.RunMode mode) {
+        for (DcMotor motor : driveMotors) {
+            motor.setMode(mode);
+        }
     }
 
     private double getHeading(IMU imu) {

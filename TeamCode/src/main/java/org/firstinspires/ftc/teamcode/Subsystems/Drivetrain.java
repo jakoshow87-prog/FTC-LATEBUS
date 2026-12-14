@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Drivetrain {
 // hopefully helps with voltage drops
-    public static final double MAX_SPEED = .90;
+    public static final double MAX_SPEED = .95;
 
     private final DcMotor frontLeftMotor;
     private final DcMotor frontRightMotor;

@@ -8,11 +8,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 @Config
 public class PollenShooter {
 
-    public static double TARGET_RPM = 2600.0;
+    public static double TARGET_RPM = 2575.0;
 
     public static double PID_P = 0.00045;
     public static double PID_I = 0.0;
-    public static double PID_D = 0.000015;
+    public static double PID_D = 0.000010;
 
     public static double FF_KV = 0.0002125;
     public static double REFERENCE_VOLTAGE = 13.40;
